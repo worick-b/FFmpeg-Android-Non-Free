@@ -1,4 +1,4 @@
-### `~Should I Stay or Should I Go`
+### `~Should I Stay or Should I Go — Non-Free`
 
 ## Features
 - **Offline & Ready-to-Package:**
