@@ -55,8 +55,8 @@ jobs:
           export LD=$CC
           export RANLIB=llvm-ranlib
           export STRIP=llvm-strip
-          export CFLAGS="-Os -pipe -fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections -fPIC"
-          export CXXFLAGS="$CFLAGS -fno-rtti"
+          export CFLAGS="-Os -pipe -fno-rtti -fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections -fPIC -Wno-invalid-utf8"
+          export CXXFLAGS="$CFLAGS"
           GH="https://github.com"
 
           git clone --depth 1 "$GH/mstorsjo/fdk-aac.git"
