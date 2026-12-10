@@ -1,22 +1,26 @@
 #### `~Should I Stay or Should I Go — Non-Free`
 
-## Features
+| Worick B. — FFmpeg Android (Non-Free) |
+| :--- |
+| Precompiled, static `libffmpeg.so` and `libffprobe.so` binaries for Android with `libfdk-aac`, `libopenh264`, `libvpx`, `libopus`, and `libmp3lame` enabled. |
 
-| Category | Details |
+## ✨ Features
+
+| Feature | What it does |
 | :--- | :--- |
-| **Offline & Ready** | No network (`--disable-network`). Static libs `libffmpeg.so` and `libffprobe.so` |
-| **Audio** | Enabled `libfdk-aac` (`aac_he_v2`, `aac_he`, and `aac_lc`), `libopus` (Opus), and `libmp3lame` (MP3) |
-| **Video** | Enabled `libopenh264` (Software H.264 / AVC) and `libvpx` (VP8 and VP9 / WebM). |
-| **It's** | `A personal project, don't expect a dev master blaster (12" Version)`. |
+| **Offline & Static** | Self-contained `libffmpeg.so` and `libffprobe.so` with networking disabled (`--disable-network`). |
+| **Audio Codecs** | `libfdk-aac` (`aac_he_v2`, `aac_he`, `aac_lc`), `libopus` (Opus), and `libmp3lame` (MP3). |
+| **Video Codecs** | `libopenh264` (H.264 / AVC) and `libvpx` (VP8 / VP9 / WebM). |
+| **Disclaimer** | `A personal project, don't expect a dev master blaster (12" Version)`. |
 
-## License & Legal Notice
+## ⚖️ License & Legal Notice
 
-| Component | License | Details |
+| Component | License | Notes |
 | :--- | :--- | :--- |
-| **Build Scripts & Workflows** | **MIT License** | Applies to the `.github/workflows` files and repository documentation. |
-| **Compiled Binaries (`libffmpeg.so` / `libffprobe.so`)** | **Non-Redistributable** (`--enable-nonfree` / `LGPLv2.1+` base) | Built with `--enable-nonfree` (specifically due to `libfdk-aac`) and without GPL components (`LGPLv2.1+` base). Under FFmpeg's licensing terms, **non-free binaries are not redistributable** and are provided strictly for personal, educational, and local testing purposes. |
-| **FFmpeg** | **LGPLv2.1+** | Third-party core library. |
-| **Fraunhofer FDK AAC (`libfdk-aac`)** | **Fraunhofer FDK AAC License (non-free)** | Third-party audio codec library. |
-| **Cisco OpenH264 (`libopenh264`)** | **BSD 2-Clause License** | Third-party video codec library. |
-| **libvpx & libopus** | **BSD 3-Clause License** | Third-party audio/video codec libraries. |
-| **LAME (`libmp3lame`)** | **LGPLv2+** | Third-party MP3 encoder library. |
+| **Compiled Binaries** | **Non-Redistributable** (`--enable-nonfree`) | Built with `libfdk-aac` on an `LGPLv2.1+` base. **Not redistributable** — strictly for personal, educational, and local testing use. |
+| **Build Scripts** | **MIT** | Applies to `.github/workflows` and documentation. |
+| **FFmpeg Core** | **LGPLv2.1+** | Core multimedia framework. |
+| **Fraunhofer FDK AAC** | **FDK AAC (Non-Free)** | `libfdk-aac` audio encoder. |
+| **Cisco OpenH264** | **BSD 2-Clause** | `libopenh264` video codec. |
+| **libvpx & libopus** | **BSD 3-Clause** | VP8/VP9 and Opus codecs. |
+| **LAME** | **LGPLv2+** | `libmp3lame` MP3 encoder. |
