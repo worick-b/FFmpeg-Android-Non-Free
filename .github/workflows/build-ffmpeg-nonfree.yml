@@ -134,10 +134,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ffmpeg-nonfree-v8.1
-          name: "FFmpeg 8.1 Android — Non-Free (libfdk-aac / MediaCodec / OpenH264 / VP9)"
+          name: "Non-Free"
           body: |
-            Binários estáticos do FFmpeg 8.1 (`libffmpeg.so`) e FFprobe 8.1 (`libffprobe.so`):
-            - **libfdk-aac** (`aac_he_v2` / `aac_he` / `aac_lc`)
-            - **libopenh264** (H.264 por software sob licença BSD)
-            - **libvpx** (VP8 e VP9), **libopus** e **libmp3lame**
+            Enable `libfdk-aac / MediaCodec / OpenH264 / VP9`
           files: FFmpeg-8.1-NonFree-${{ matrix.abi }}.zip
