@@ -1,6 +1,6 @@
 #### `~Should I Stay or Should I Go — Non-Free`
 
-| Worick B. — FFmpeg Android (Non-Free) |
+| Worick B. — FFmpeg 8.1 Android (Non-Free) |
 | :--- |
 | Precompiled, static `libffmpeg.so` and `libffprobe.so` binaries for Android with `libfdk-aac`, `libopenh264`, `libvpx`, `libopus`, and `libmp3lame` enabled. |
 
