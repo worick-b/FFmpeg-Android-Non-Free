@@ -53,8 +53,10 @@ jobs:
           export CXX=$TOOLCHAIN/bin/${{ matrix.clang_target }}-clang++
           export AS=$CC
           export LD=$CC
-          export RANLIB=$TOOLCHAIN/bin/llvm-ranlib
-          export STRIP=$TOOLCHAIN/bin/llvm-strip
+          export RANLIB=llvm-ranlib
+          export STRIP=llvm-strip
+          export CFLAGS="-Os -pipe -fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections -fPIC"
+          export CXXFLAGS="$CFLAGS -fno-rtti"
           GH="https://github.com"
 
           git clone --depth 1 "$GH/mstorsjo/fdk-aac.git"
@@ -89,6 +91,7 @@ jobs:
           (cd libvpx && ./configure \
             --prefix=$PREFIX \
             --target=${{ matrix.vpx_target }} \
+            --extra-cflags="$CFLAGS" \
             --disable-examples \
             --disable-tools \
             --disable-docs \
@@ -104,6 +107,8 @@ jobs:
             TARGET=android-28 \
             ARCH=${{ matrix.oh264_arch }} \
             PREFIX=$PREFIX \
+            CFLAGS="$CFLAGS" \
+            CXXFLAGS="$CXXFLAGS" \
             install-static)
           mkdir -p $PREFIX/lib/pkgconfig
           printf "prefix=%s\nexec_prefix=\${prefix}\nlibdir=\${prefix}/lib\nincludedir=\${prefix}/include\n\nName: OpenH264\nDescription: OpenH264 Video Codec\nVersion: 2.5.0\nLibs: -L\${libdir} -lopenh264 -lc++_static -lc++abi -lm\nCflags: -I\${includedir}\n" "$PREFIX" > $PREFIX/lib/pkgconfig/openh264.pc
@@ -128,8 +133,8 @@ jobs:
             --pkg-config=pkg-config \
             --enable-cross-compile \
             --sysroot=$TOOLCHAIN/sysroot \
-            --extra-cflags="-O3 -flto -I$PREFIX/include -fPIE" \
-            --extra-ldflags="-O3 -flto -L$PREFIX/lib -pie -Wl,-z,max-page-size=16384" \
+            --extra-cflags="-Os -pipe -fno-math-errno -fno-trapping-math -ffunction-sections -fdata-sections -fPIE -I$PREFIX/include" \
+            --extra-ldflags="-Os -L$PREFIX/lib -pie -Wl,--gc-sections -Wl,-z,max-page-size=16384 -s" \
             --pkg-config-flags="--static" \
             --enable-nonfree \
             --enable-static \
@@ -187,7 +192,7 @@ jobs:
           tag_name: ffmpeg-nonfree-v8.1
           name: "Non-Free"
           body: |
-            Enable `libfdk-aac / MediaCodec / OpenH264 / VP9 / Opus / MP3`
+            Enable `libfdk-aac / OpenH264 / VP9 / Opus / MP3`
           files: |
             FFmpeg-8.1-NonFree-*.zip
             sha256sums.txt
